@@ -1,30 +1,30 @@
 # ShabdDarpan — Phase 1 empirical report
 
 ## Dataset and objective
-Hindi Wikipedia, 20231101.hi, pinned revision c295f8620cf6f3f220912b7d6de0f98f4dc4696d. 158,516 unique articles, 4,577 exact duplicates excluded. Original article attribution in provenance.jsonl. Investigate preprocessing and lexical coverage.
+Hindi Wikipedia, 20231101.hi, pinned revision c295f8620cf6f3f220912b7d6de0f98f4dc4696d. 9,487 unique articles, 513 exact duplicates excluded. Original article attribution in provenance.jsonl. Investigate preprocessing and lexical coverage.
 
 ## Method
 UTF-8 LF export; NFC normalization; HTML-like tag, URL and citation marker removal; paragraph-aware sentence splitting; abbreviation and decimal protection; Devanagari word-form extraction without stemming or stopword removal. Raw whitespace baseline is deliberately noisy. Frequency sorting uses descending count and lexical tie-break. Coverage is minimum ranked vocabulary reaching each threshold. Word length uses both Unicode code points and extended grapheme clusters.
 
 ## Observations
-- Raw tokens: 45,477,383; raw types: 1,832,362; TTR: 0.040292.
-- Clean Hindi tokens: 43,143,833; types: 816,258; TTR: 0.018919.
-- Raw 95% coverage requires 210,234 types; clean 95% requires 41,933.
-- Clean hapax types: 474,445 (58.12% of types).
-- Sentences: 2,677,917; mean Hindi words per sentence: 16.11.
-- Mean code points: 4.33; mean grapheme clusters: 2.38.
+- Raw tokens: 4,673,158; raw types: 320,301; TTR: 0.068541.
+- Clean Hindi tokens: 4,498,001; types: 172,705; TTR: 0.038396.
+- Raw 95% coverage requires 97,945 types; clean 95% requires 30,047.
+- Clean hapax types: 97,523 (56.47% of types).
+- Sentences: 299,303; mean Hindi words per sentence: 15.03.
+- Mean code points: 4.29; mean grapheme clusters: 2.35.
 
 ## Coverage comparison
 | Coverage | Raw types | Clean types |
 |---|---:|---:|
 | 10% | 4 | 3 |
 | 25% | 21 | 14 |
-| 50% | 353 | 223 |
-| 75% | 3926 | 2170 |
-| 90% | 40550 | 13332 |
-| 95% | 210234 | 41933 |
-| 99% | 1377589 | 384820 |
-| 100% | 1832362 | 816258 |
+| 50% | 333 | 219 |
+| 75% | 3463 | 2003 |
+| 90% | 28443 | 10984 |
+| 95% | 97945 | 30047 |
+| 99% | 273570 | 127725 |
+| 100% | 320301 | 172705 |
 
 ## Figures
 ![Coverage](coverage.png)
